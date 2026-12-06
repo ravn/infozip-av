@@ -35,7 +35,7 @@ Shrink/Reduce/Implode/AES tilføjes senere når tool-chain understøtter dem.
 | 7 | `W8K.DAT`    | 8192 | Deflate -6 | 2000-01-01 00:00:00 | Præcis WSIZE, Y2K |
 | 8 | `W8K+1.DAT`  | 8193 | Deflate -6 | 2026-06-15 12:00:00 | Just over WSIZE |
 | 9 | `BIG16K.DAT` | 16384 | Deflate -6 | 2026-06-15 12:00:00 | 2×WSIZE wrap-around |
-| 10 | `BIG64K.DAT` | 65535 | Deflate -6 | 2107-12-31 23:59:58 | DOS 16-bit size_t-kant + DOS format max |
+| 10 | `BIG64K.DAT` | 65535 | Deflate -6 | 2099-12-31 23:59:58 | DOS 16-bit size_t-kant + høj DOS-dato (ikke 2107-kanten, se note) |
 | 11 | `REPEAT.DAT` | 10000 | Deflate -9 | 2026-06-15 12:00:00 | Max ratio ("ABCDEFGH"×1250), lange back-refs |
 | 12 | `REPEAT1.DAT` | 10000 | Deflate -1 | 2026-06-15 12:00:00 | Samme indhold, fast Huffman (-1) |
 | 13 | `RANDOM.DAT` | 8000 | Store | 1987-10-19 09:30:00 | Pseudo-random, store-method |
@@ -51,7 +51,9 @@ Shrink/Reduce/Implode/AES tilføjes senere når tool-chain understøtter dem.
 - **2×WSIZE** (window-wraparound)
 - **64 KB - 1** (DOS 16-bit size_t-kant, max DOS format date)
 - **DOS epoch** (1980-01-01 00:00:00, første DOS-dato)
-- **DOS format max** (2107-12-31 23:59:58, højeste DOS-dato)
+- **Høj DOS-dato** (2099-12-31 23:59:58; den ægte DOS max 2107-12-31 er
+  udskudt — macOS unzip 6.00 har en off-by-one-day bug præcis dér. Separat
+  test-TODO når den bug er sporet)
 - **2-sek alignment** (00:00:02 — min increment)
 - **Skudår 2000** (year%400==0 edge case)
 - **Y2K** (1999→2000 overgang)
