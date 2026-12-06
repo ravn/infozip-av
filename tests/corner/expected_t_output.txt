@@ -1,0 +1,18 @@
+Archive:  corner.zip
+    testing: BIG16K.DAT               OK
+    testing: BIG64K.DAT               OK
+    testing: BINTXT.DAT               OK
+    testing: BUF511.DAT               OK
+    testing: BUF512.DAT               OK
+    testing: BUF513.DAT               OK
+    testing: BYTES256.BIN             OK
+    testing: CRLF.TXT                 OK
+    testing: EMPTY.TXT                OK
+    testing: ONE.TXT                  OK
+    testing: RANDOM.DAT               OK
+    testing: REPEAT.DAT               OK
+    testing: REPEAT1.DAT              OK
+    testing: W8K-1.DAT                OK
+    testing: W8K.DAT                  OK
+    testing: W8K+1.DAT                OK
+No errors detected in compressed data of corner.zip.
