@@ -1,0 +1,11 @@
+# Preserve exact bytes for test fixtures. Git's default line-ending and
+# filter normalisation would break determinism of corner.zip and the
+# content files whose mtime + bytes are the oracle.
+
+content/*       binary
+content/*.TXT   binary
+content/*.DAT   binary
+content/*.BIN   binary
+corner.zip      binary
+expected_t_output.txt  -text
+expected_extract.json  -text
