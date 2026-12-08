@@ -28,10 +28,26 @@
    the Globals struct under the 64KB Watcom 16-bit struct-size limit. */
 #define MALLOC_WORK
 
-/* Watcom's clib malloc() is already near in small/medium model */
-#ifndef nearmalloc
-#  define nearmalloc   malloc
-#  define nearfree     free
+/* CP/M-86 uses a 32 KB deflate window.  USE_DEFLATE64 (defined before this
+   file is included) would set WSIZE=65536, whose zcalloc product (16384*4)
+   overflows 16-bit unsigned to 0 → calloc(0) → NULL slide buffer → CRC=0.
+   Defining WSIZE here prevents the 64KB setting at the WSIZE ifndef guard. */
+#define WSIZE  0x8000   /* 32 KB deflate window (standard; also satisfies PKDCL_EXPLODE) */
+
+/* nearmalloc/nearfree MUST use the near (DGROUP) heap because the CRC table
+   is declared as "ulg near *" and allocated with nearmalloc.  In Watcom
+   large model (-ml), plain malloc() returns a FAR pointer; truncating it to
+   near causes the CRC table to be written to a wrong address, producing CRC
+   mismatches.  _nmalloc/_nfree explicitly allocate from the near heap. */
+#ifdef __WATCOMC__
+#  include <malloc.h>
+#  define nearmalloc   _nmalloc
+#  define nearfree     _nfree
+#else
+#  ifndef nearmalloc
+#    define nearmalloc   malloc
+#    define nearfree     free
+#  endif
 #endif
 
 /* CP/M-86 uses OEM character set (no ANSI/Unicode conversion needed) */
@@ -48,6 +64,24 @@
 
 /* No subdirectory support */
 #define NO_MKDIR
+
+/* Watcom sprintf() returns int (length written) -- enable the optimised
+   Info() path that uses the return value instead of a subsequent strlen(). */
+#define INT_SPRINTF
+
+/* Use a static (compile-time) CRC table instead of a dynamically allocated
+   near-heap one.  DYNALLOC_CRCTAB uses nearmalloc which under CP/M-86 large
+   model must be _nmalloc (DGROUP heap).  The static variant avoids the near
+   heap entirely: "local ulg near crc_table[256]" is a 1 KB DGROUP BSS array,
+   freed implicitly at exit.  process.c guards free_crc_table() with the same
+   ifdef, so no double-free. */
+#undef DYNALLOC_CRCTAB
+
+/* Disable --More-- pagination: the SCREENSIZE macro uses a second (column)
+   pointer that is passed as NULL when SCREENLWRAP is not defined, causing a
+   NULL-pointer write that corrupts memory at DS:0x0000.  CP/M-86 has no
+   paginated console; turning MORE off is both correct and necessary. */
+#undef MORE
 
 /* strnicmp: Watcom exports it as _strnicmp under strict ANSI; alias it. */
 #ifdef __WATCOMC__

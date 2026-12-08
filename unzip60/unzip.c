@@ -799,6 +799,14 @@ int MAIN(argc, argv)   /* return PK-type error code (except under VMS) */
 {
     int r;
 
+#ifdef CPM86
+    /* CP/M-86: unzip manages its own CR/LF via PutNativeEOL.  Set stdout and
+       stderr to binary mode so the clib's text-mode \n->\r\n translation does
+       not add a second \r before every \n, producing double CR+LF on output. */
+    setmode(fileno(stdout), O_BINARY);
+    setmode(fileno(stderr), O_BINARY);
+#endif
+
     CONSTRUCTGLOBALS();
     if (!iz_unzip_validate_source_epoch()) {
         DESTROYGLOBALS();
