@@ -447,7 +447,7 @@
 #  endif
 #endif
 
-#if (defined(MSDOS) || defined(OS2) || defined(FLEXOS))
+#if (defined(MSDOS) || defined(OS2) || defined(FLEXOS)) && !defined(CPM86)
 #  include <sys/types.h>      /* off_t, time_t, dev_t, ... */
 #  include <sys/stat.h>
 #  include <io.h>             /* lseek(), open(), setftime(), dup(), creat() */
@@ -495,6 +495,22 @@
 #    define USE_EF_UT_TIME
 #  endif
 #endif /* MSDOS || OS2 || FLEXOS */
+
+/*---------------------------------------------------------------------------
+    CP/M-86 section:
+  ---------------------------------------------------------------------------*/
+
+#ifdef CPM86
+#  include <sys/types.h>
+#  include <sys/stat.h>
+#  include <time.h>
+#  include <fcntl.h>
+#  include "cpm86/cpm86cfg.h"
+#  define DATE_FORMAT     dateformat()
+#  define lenEOL          2
+#  define PutNativeEOL    { *q++ = native(UNZ_CR); *q++ = native(LF); }
+#  define DIR_END         '/'
+#endif /* CPM86 */
 
 /*---------------------------------------------------------------------------
     MTS section (piggybacks UNIX, I think):

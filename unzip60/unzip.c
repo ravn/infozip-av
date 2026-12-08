@@ -1523,8 +1523,10 @@ int uz_opts(__G__ pargc, pargv)
 #endif
         s = *argv + 1;
         while ((c = *s++) != 0) {    /* "!= 0":  prevent Turbo C warning */
-#ifdef CMS_MVS
-            switch (tolower(c))
+#if defined(CMS_MVS) || defined(CPM86)
+            /* CMS/MVS and CP/M-86 fold command-line input to uppercase;
+               treat flags case-insensitively so -t, -l, -j etc. work. */
+            switch (tolower((unsigned char)c))
 #else
             switch (c)
 #endif

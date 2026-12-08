@@ -148,6 +148,11 @@
 #  define HAVE_WORKING_GETCH
 #endif
 
+#ifdef CPM86
+   /* cpm86.c provides getch() via BDOS fn 1 (C_READ, non-echo input). */
+   int getch(void);
+#endif
+
 /* For VM/CMS and MVS, we do not (yet) have any support to switch terminal
  * input echo on and off. The following "fake" definitions allow inclusion
  * of crypt support and UnZip's "pause prompting" features, but without
