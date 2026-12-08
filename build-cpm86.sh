@@ -137,7 +137,7 @@ link_args="$link_args file $LIBDIR/cstartlm.obj"
 for obj in $objs; do
     link_args="$link_args file $obj"
 done
-link_args="$link_args library $LIBDIR/clibl.lib"
+link_args="$link_args libpath $LIBDIR library clibl.lib"
 
 # shellcheck disable=SC2086
 if ! "$WLINK" $link_args >> "$log" 2>&1; then

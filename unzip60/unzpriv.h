@@ -510,6 +510,12 @@
 #  define lenEOL          2
 #  define PutNativeEOL    { *q++ = native(UNZ_CR); *q++ = native(LF); }
 #  define DIR_END         '/'
+   /* Use fwrite() for output; also activates the setbuf(NULL) unbuffered
+      path in open_outfile() which avoids the setvbuf(WSIZE) call that
+      fails silently on 16-bit targets because WSIZE > INT_MAX. */
+#  define USE_FWRITE
+#  define FOPW  "wb"
+#  define FOPWT "w"
 #endif /* CPM86 */
 
 /*---------------------------------------------------------------------------

@@ -718,10 +718,15 @@ int open_outfile(__G)           /* return 1 if fail */
 #endif /* !TOPS20 */
 
 #ifdef USE_FWRITE
-#ifdef DOS_NLM_OS2_W32
+#if defined(DOS_NLM_OS2_W32)
     /* 16-bit MSC: buffer size must be strictly LESS than 32K (WSIZE):  bogus */
     setbuf(G.outfile, (char *)NULL);   /* make output unbuffered */
-#else /* !DOS_NLM_OS2_W32 */
+#elif defined(CPM86)
+    /* CP/M-86: setvbuf(WSIZE) fails because WSIZE=32768 > INT_MAX=32767 on
+       16-bit targets.  Use _IONBF (unbuffered) so every fwrite() goes
+       directly to write() without an oversized buffer allocation. */
+    setvbuf(G.outfile, (char *)NULL, _IONBF, 0);
+#else /* !(DOS_NLM_OS2_W32 || CPM86) */
 #ifndef RISCOS
 #ifdef _IOFBF  /* make output fully buffered (works just about like write()) */
     setvbuf(G.outfile, (char *)slide, _IOFBF, WSIZE);
@@ -729,7 +734,7 @@ int open_outfile(__G)           /* return 1 if fail */
     setbuf(G.outfile, (char *)slide);
 #endif
 #endif /* !RISCOS */
-#endif /* ?DOS_NLM_OS2_W32 */
+#endif /* ?(DOS_NLM_OS2_W32 || CPM86) */
 #endif /* USE_FWRITE */
 #ifdef OS2_W32
     /* preallocate the final file size to prevent file fragmentation */
