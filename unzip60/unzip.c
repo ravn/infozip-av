@@ -1531,7 +1531,7 @@ int uz_opts(__G__ pargc, pargv)
 #endif
         s = *argv + 1;
         while ((c = *s++) != 0) {    /* "!= 0":  prevent Turbo C warning */
-#ifdef CMDLINE_CASEFOLD
+#ifdef CMDLINE_TOLOWERCASE
             /* Platforms whose command processor folds input to uppercase
                (CMS/MVS, CP/M-86): apply tolower() so -t, -l, -j etc. work. */
             switch (tolower((unsigned char)c))
@@ -1608,14 +1608,14 @@ int uz_opts(__G__ pargc, pargv)
 #endif
                     }
                     break;
-#ifndef CMDLINE_CASEFOLD
+#ifndef CMDLINE_TOLOWERCASE
                 case ('C'):    /* -C:  match filenames case-insensitively */
                     if (negative)
                         uO.C_flag = FALSE, negative = 0;
                     else
                         uO.C_flag = TRUE;
                     break;
-#endif /* !CMDLINE_CASEFOLD */
+#endif /* !CMDLINE_TOLOWERCASE */
 #if (!defined(SFX) || defined(SFX_EXDIR))
                 case ('d'):
                     if (negative) {   /* negative not allowed with -d exdir */
@@ -1775,7 +1775,7 @@ int uz_opts(__G__ pargc, pargv)
                         ++uO.vflag;
                     break;
 #endif /* !SFX */
-#ifndef CMDLINE_CASEFOLD
+#ifndef CMDLINE_TOLOWERCASE
                 case ('L'):    /* convert (some) filenames to lowercase */
                     if (negative) {
                         uO.L_flag = MAX(uO.L_flag-negative,0);
@@ -1783,7 +1783,7 @@ int uz_opts(__G__ pargc, pargv)
                     } else
                         ++uO.L_flag;
                     break;
-#endif /* !CMDLINE_CASEFOLD */
+#endif /* !CMDLINE_TOLOWERCASE */
 #ifdef MORE
 #ifdef CMS_MVS
                 case ('m'):
