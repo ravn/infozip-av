@@ -93,4 +93,10 @@
 
 #endif /* UNZIP */
 
+/* The CMS/MVS command processor folds the command line to uppercase.
+   CMDLINE_CASEFOLD tells unzip.c to apply tolower() in the flag switch. */
+#ifndef CMDLINE_CASEFOLD
+#  define CMDLINE_CASEFOLD
+#endif
+
 #endif /* !__vmmvs_h */
