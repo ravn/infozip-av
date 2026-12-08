@@ -83,6 +83,15 @@
    paginated console; turning MORE off is both correct and necessary. */
 #undef MORE
 
+/* The CP/M-86 CCP folds the entire command tail to uppercase before the
+   program sees it, so flag characters arrive as uppercase regardless of
+   what the user typed.  CMDLINE_CASEFOLD tells unzip.c to apply tolower()
+   in the flag switch so -t, -l, -j etc. work (same mechanism as CMS_MVS).
+   MAYBE_PLAIN_FAT already implies an uppercase-only 8.3 filesystem, so
+   the -L (force-lowercase names) and -C (case-insensitive match) flags
+   are also suppressed exactly as they are for CMS_MVS. */
+#define CMDLINE_CASEFOLD
+
 /* strnicmp: Watcom exports it as _strnicmp under strict ANSI; alias it. */
 #ifdef __WATCOMC__
 #  define strnicmp  _strnicmp
